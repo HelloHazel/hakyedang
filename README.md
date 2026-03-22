@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Marketing Automation Demo
 
-## Getting Started
+This demo app lets you upload a mock Meta Ads CSV, aggregate deterministic KPI metrics, generate structured marketing insights with OpenAI, and save the final report into a Notion database page.
 
-First, run the development server:
+## Setup
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create a `.env.local` file:
+
+```bash
+cp .env.example .env.local
+```
+
+Required keys:
+
+```bash
+OPENAI_API_KEY=your_openai_key
+NOTION_API_KEY=your_notion_integration_key
+NOTION_DATABASE_ID=your_notion_database_id
+```
+
+## Run
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Notion Database Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a Notion database and add these properties with exact names:
 
-## Learn More
+- `Name` as `Title`
+- `Date Range` as `Rich text`
+- `Platform` as `Rich text`
+- `Spend` as `Number`
+- `Revenue` as `Number`
+- `ROAS` as `Number`
+- `CTR` as `Number`
+- `CPC` as `Number`
+- `CPA` as `Number`
+- `Top Issue` as `Rich text`
+- `Top Action` as `Rich text`
+- `Confidence` as `Number`
+- `Status` as `Select`
 
-To learn more about Next.js, take a look at the following resources:
+Share the database with your Notion integration, then paste the database ID into `.env.local`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Demo Flow
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Load the built-in mock CSV or upload your own file
+- Click `Analyze and Save to Notion`
+- Review KPI cards, AI insights, and the saved Notion page link
+# hakyedang
